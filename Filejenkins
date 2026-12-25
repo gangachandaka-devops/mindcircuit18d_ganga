@@ -1,0 +1,39 @@
+
+pipeline {
+    agent any
+
+    stages {
+
+        stage('git checkout') {
+            steps {
+                echo 'Cloning the git project repo'
+                git branch: 'main',
+                    url: 'https://github.com/gangachandaka-devops/mindcircuit18d_ganga.git'
+            }
+        }
+
+        stage('Build Artifact') {
+            steps {
+                echo 'Building the artifact using maven'
+                sh 'mvn clean install'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploy to tomcat'
+                deploy adapters: [
+                    tomcat9(
+                        alternativeDeploymentContext: '',
+                        credentialsId: 'tomcat',
+                        path: '',
+                        url: 'http://16.179.252.182:8090/'
+                    )
+                ],
+                contextPath: 'b18app',
+                war: '**/*.war'
+            }
+        }
+
+    }
+}
