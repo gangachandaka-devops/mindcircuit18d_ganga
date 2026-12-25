@@ -105,7 +105,7 @@ h1 {
 
 <div class="fire"></div>
 
-<h1>GANGA is a passionate devops enginner</h1>
+<h1>Devops Engineer</h1>
 
 
 
